@@ -4,49 +4,119 @@
   Publicada en https://jmagesp.github.io/modoavion/privacidad/ (repositorio
   público jmagesp/modoavion): si cambias algo aquí, súbelo también allí.
 -->
-<html lang="es">
+<html data-de="ma" lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Modo Avión y Viajes — Privacidad</title>
+<meta name="description" content="Política de privacidad de Modo Avión y Viajes, en diez idiomas.">
+<meta name="theme-color" content="#231f20">
+<link rel="icon" href="../../img/ma-icono.webp">
+<script>document.documentElement.classList.add("js")</script>
 <style>
-  :root { --fondo: #f6f2ea; --tinta: #1d2733; --suave: #5b6673; --acento: #1f6f9a; --linea: #ddd5c8; }
-  @media (prefers-color-scheme: dark) {
-    :root { --fondo: #141a21; --tinta: #e8edf2; --suave: #a3adb8; --acento: #6cb6e0; --linea: #2b3540; }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--fondo); color: var(--tinta);
-         font: 17px/1.6 system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
-  nav { display: flex; flex-wrap: wrap; gap: 8px 14px; padding-bottom: 16px; border-bottom: 1px solid var(--linea); }
-  nav a { color: var(--acento); text-decoration: none; }
-  section a { color: var(--acento); }
-  section { padding-top: 28px; border-bottom: 1px solid var(--linea); padding-bottom: 20px; }
-  h1 { font-size: 1.6em; margin: 0 0 4px; }
-  h2 { font-size: 1.05em; margin: 22px 0 4px; }
-  p, li { margin: 6px 0; }
-  .fecha { color: var(--suave); margin: 0; }
-  [dir="rtl"] { text-align: right; }
-  .clasif { display: flex; align-items: center; gap: 14px; margin: 16px 0; padding: 14px 18px; border-radius: 14px;
-            text-decoration: none; color: #fff; background: linear-gradient(110deg, #1b1450 0%, #0e1233 60%, #3a1640 100%);
-            box-shadow: 0 10px 26px -14px rgba(14,18,51,.9); }
-  .clasif:hover { box-shadow: 0 0 0 2px #ffc43d, 0 10px 26px -14px rgba(14,18,51,.9); }
-  .clasif svg { width: 38px; height: 38px; flex: none; filter: drop-shadow(0 0 10px rgba(255,196,61,.55)); }
-  .clasif .texto { flex: 1; }
-  .clasif b { display: block; }
-  .clasif small { display: block; color: #c9cff0; font-size: .88em; line-height: 1.4; }
-  .clasif .flecha { flex: none; font-size: 1.3em; color: #ffc43d; }
+/* Manuales, privacidad y soporte: los colores y las letras de la web. Sale de fuente/paginas/paginas.css */
+@font-face { font-family: Anybody; src: url(../../letras/anybody.woff2) format("woff2"); font-weight: 700; font-stretch: 75% 105%; font-display: swap; }
+@font-face { font-family: Inter; src: url(../../letras/inter.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Inter; src: url(../../letras/inter-seminegrita.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+:root { --tinta: #231f20; --gris: #5b5355; --linea: #e0d9d6; --niebla: #f5f1ef; --papel: #fff; --oro: #ffcf3f; --acento: #b3261e; --hondo: #8c1a14; --margen: max(1.1rem, env(safe-area-inset-left), env(safe-area-inset-right)); color-scheme: light; }
+[data-de=ma] { --acento: #14694a; --hondo: #0d4b34; }
+[data-de=cm] { --acento: #a84518; --hondo: #7f3110; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 5rem; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 1.05rem/1.65 Inter, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+h1, h2 { font-family: Anybody, "Arial Black", Arial, sans-serif; font-weight: 700; font-stretch: 96%; line-height: 1.14; letter-spacing: -.012em; text-wrap: balance; }
+[lang=ar] :is(h1, h2), [lang=hi] :is(h1, h2), [lang=bn] :is(h1, h2), [lang=ru] :is(h1, h2), [lang=zh-CN] :is(h1, h2) { font-family: Inter, "Segoe UI", "Noto Sans", sans-serif; line-height: 1.3; letter-spacing: 0; }
+b, strong { font-weight: 600; }
+a { color: var(--acento); text-underline-offset: .2em; }
+a:hover { color: var(--hondo); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; box-shadow: 0 0 0 6px var(--tinta); border-radius: 4px; }
+
+/* Arriba: volver al juego o a la app, y el idioma */
+.cabecera { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; padding: .5rem var(--margen); background: var(--tinta); color: #fff; border-bottom: 3px solid var(--acento); }
+.volver { display: inline-flex; align-items: center; gap: .55rem; min-width: 0; min-height: 2.9rem; padding: .3rem 1rem .3rem .4rem; border-radius: .45rem; background: #fff; color: var(--tinta); font-weight: 600; line-height: 1.2; text-decoration: none; transition: background .15s; }
+.volver:hover { background: var(--oro); color: var(--tinta); }
+.volver img { flex: none; width: 2.2rem; height: 2.2rem; border-radius: .4rem; }
+.volver svg, .boton svg { flex: none; width: 1rem; height: 1rem; transition: translate .2s; }
+.volver:hover svg, .boton:hover svg { translate: -.2rem 0; }
+.idiomas { display: flex; flex: none; }
+.idiomas a { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; color: #cfc7c4; font-size: .94rem; font-weight: 600; text-decoration: none; border-radius: .35rem; }
+.idiomas a:hover { color: #fff; }
+.idiomas a[aria-current] { color: #fff; box-shadow: inset 0 -3px 0 var(--oro); border-radius: 0; }
+.idiomas.muchos { flex-wrap: wrap; justify-content: center; gap: 0 .3rem; padding: .3rem var(--margen); background: var(--niebla); border-bottom: 1px solid var(--linea); }
+.muchos a { padding: 0 .7rem; color: var(--gris); }
+.muchos a:hover, .muchos a[aria-current] { color: var(--tinta); }
+.muchos a[aria-current] { box-shadow: inset 0 -3px 0 var(--acento); }
+
+/* El texto */
+main { max-width: 50rem; margin: 0 auto; padding: 0 var(--margen) 3rem; }
+.idioma { padding-top: 2.6rem; }
+.js .idioma:not(.visible) { display: none; }
+.idioma + .idioma { margin-top: 3rem; border-top: 1px solid var(--linea); }
+.js .idioma.visible { margin-top: 0; border-top: 0; scroll-margin-top: 100vh; } /* #es o #en no tapan la barra de idiomas */
+h1 { margin: 0; font-size: clamp(1.8rem, 6vw, 2.9rem); }
+h2 { margin: 2.7rem 0 .6rem; padding-left: .85rem; border-left: 5px solid var(--acento); font-size: 1.4rem; font-stretch: 100%; }
+[dir=rtl] h2 { padding: 0 .85rem 0 0; border-left: 0; border-right: 5px solid var(--acento); }
+h3 { margin: 1.5rem 0 .3rem; font-size: 1.08rem; font-weight: 600; line-height: 1.35; }
+p, li { margin: .5rem 0; }
+ul, ol { padding-left: 1.4rem; } [dir=rtl] :is(ul, ol) { padding: 0 1.4rem 0 0; }
+li::marker { color: var(--acento); }
+.fecha, .eyebrow { margin: .5rem 0 0; color: var(--gris); font-size: .96rem; }
+h1 + .fecha, h1 + .eyebrow { margin-bottom: 1.4rem; }
+.resumen, .box, .nota { margin: 1.4rem 0; padding: 1rem 1.3rem; border-radius: .5rem; background: var(--niebla); }
+:is(.resumen, .box, .nota) > :first-child { margin-top: 0; } :is(.resumen, .box, .nota) > :last-child { margin-bottom: 0; }
+.indice { padding: 1rem 1.3rem; border-radius: .5rem; background: var(--niebla); }
+ol.indice { columns: 2; column-gap: 2rem; margin: 0; padding-left: 2.6rem; } .indice ul { margin: .2rem 0; }
+.indice li { break-inside: avoid; margin: .1rem 0; } .indice a { display: inline-block; padding: .22rem 0; }
+
+/* Cabecera del manual, con una escena del juego */
+.cabeza { margin-bottom: 1.6rem; }
+.cabeza::before { content: ""; display: block; aspect-ratio: 1500/560; margin-bottom: 1.4rem; border-radius: .6rem; background: #e79a78 url(../../img/eb-manual.webp) 50% / cover; }
+.cabeza .fecha { margin: .5rem 0 0; }
+
+/* Botones y accesos */
+.boton, .accesos a { display: inline-flex; align-items: center; gap: .5rem; min-height: 3rem; padding: .5rem 1.2rem; border-radius: .45rem; font-weight: 600; line-height: 1.25; text-decoration: none; transition: background .15s; }
+.boton, .accesos a.oro { background: var(--acento); color: #fff; }
+.boton:hover, .accesos a.oro:hover { background: var(--hondo); color: #fff; }
+.accesos { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.3rem 0; }
+.accesos a:not(.oro) { color: var(--tinta); box-shadow: inset 0 0 0 1.5px #8f8582; } .accesos a:not(.oro):hover { background: var(--niebla); }
+.fin { margin: 3rem 0 0; padding-top: 1.6rem; border-top: 1px solid var(--linea); }
+[dir=rtl] .boton svg, .volver:has([lang=ar]:not([hidden])) svg { rotate: 180deg; }
+.clasif { display: flex; align-items: center; gap: 1rem; margin: 1.2rem 0; padding: .9rem 1.2rem; border-radius: .5rem; background: var(--tinta); color: #fff; text-decoration: none; transition: background .15s; }
+.clasif:hover { background: #3a3234; color: #fff; }
+.clasif svg { flex: none; width: 2.3rem; height: 2.3rem; } .clasif .texto { flex: 1; } .clasif b, .clasif small { display: block; }
+.clasif small { color: #ddd5d2; font-size: .92rem; line-height: 1.45; } .clasif .flecha { flex: none; color: var(--oro); font-size: 1.3rem; }
+
+/* Tablas y teclas */
+.tabla, .scroll { overflow-x: auto; margin: 1.1rem 0; border: 1px solid var(--linea); border-radius: .5rem; }
+table { width: 100%; border-collapse: collapse; font-size: .97rem; line-height: 1.5; }
+th, td { padding: .65rem .85rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--linea); }
+thead th, tr > th:only-child, .tabla th { background: var(--niebla); font-weight: 600; } tbody th { font-weight: 600; }
+tr:last-child > * { border-bottom: 0; } thead tr:last-child > * { border-bottom: 1px solid var(--linea); }
+kbd { padding: .12rem .42rem; border-radius: .3rem; background: var(--niebla); box-shadow: inset 0 0 0 1px #c9c0bc, 0 2px 0 #c9c0bc; font: 600 .84rem/1.4 Inter, sans-serif; white-space: nowrap; }
+
+footer { max-width: 50rem; margin: 0 auto; padding: 1.4rem var(--margen) max(2rem, env(safe-area-inset-bottom)); border-top: 1px solid var(--linea); color: var(--gris); font-size: .94rem; text-align: center; }
+main footer { margin-top: 2.5rem; padding-inline: 0; } footer nav { margin-top: .4rem; }
+
+@media (max-width: 640px) {
+  body { font-size: 1rem; } .idioma { padding-top: 1.7rem; } h2 { margin-top: 2.2rem; font-size: 1.25rem; }
+  .cabecera { gap: .4rem; min-height: 3.7rem; padding: .4rem var(--margen); } .volver { padding-right: .75rem; font-size: .94rem; }
+  ol.indice { columns: 1; }
+  /* La tabla de ChatMule: cada fila es una ficha, nada que desplazar a los lados */
+  .scroll :is(table, tbody, tr, tbody th, td) { display: block; width: auto; }
+  .scroll thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .scroll tr { padding: .75rem .9rem; border-bottom: 1px solid var(--linea); } .scroll tbody tr:last-child { border-bottom: 0; }
+  .scroll :is(tbody th, td) { padding: 0; border: 0; background: none; } .scroll td { margin-top: .3rem; color: var(--gris); }
+  .scroll td::before { content: attr(data-t) ": "; color: var(--tinta); font-weight: 600; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { transition: none !important; } }
+@media print { .cabecera, .idiomas, .fin, .accesos { display: none; } }
 </style>
 </head>
 <body>
+<header class="cabecera"><a class="volver" href="../../#modo-avion"><img src="../../img/ma-icono.webp" alt="" width="36" height="36"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-l="es" lang="es">Volver a Modo Avión y Viajes</span><span data-l="en" lang="en" hidden>Back to Airplane Mode &amp; Travel</span><span data-l="zh" lang="zh" hidden>返回飞行模式与旅行</span><span data-l="hi" lang="hi" hidden>हवाई जहाज़ मोड और यात्रा पर वापस जाएँ</span><span data-l="ar" lang="ar" hidden>العودة إلى وضع الطيران والسفر</span><span data-l="fr" lang="fr" hidden>Retour à Mode Avion et Voyages</span><span data-l="bn" lang="bn" hidden>বিমান মোড ও ভ্রমণ-এ ফিরে যান</span><span data-l="pt" lang="pt" hidden>Voltar para Modo Avião e Viagens</span><span data-l="ru" lang="ru" hidden>Назад к игре «Режим полёта и путешествия»</span><span data-l="id" lang="id" hidden>Kembali ke Mode Pesawat &amp; Perjalanan</span></a></header>
+<nav class="idiomas muchos" aria-label="Idioma / Language"><a href="#es" lang="es" hreflang="es">Español</a><a href="#en" lang="en" hreflang="en">English</a><a href="#zh" lang="zh" hreflang="zh">中文</a><a href="#hi" lang="hi" hreflang="hi">हिन्दी</a><a href="#ar" lang="ar" hreflang="ar">العربية</a><a href="#fr" lang="fr" hreflang="fr">Français</a><a href="#bn" lang="bn" hreflang="bn">বাংলা</a><a href="#pt" lang="pt" hreflang="pt">Português</a><a href="#ru" lang="ru" hreflang="ru">Русский</a><a href="#id" lang="id" hreflang="id">Bahasa Indonesia</a></nav>
 <main>
-<nav>
-  <a href="#es">Español</a><a href="#en">English</a><a href="#zh">中文</a><a href="#hi">हिन्दी</a>
-  <a href="#ar">العربية</a><a href="#fr">Français</a><a href="#bn">বাংলা</a><a href="#pt">Português</a>
-  <a href="#ru">Русский</a><a href="#id">Bahasa Indonesia</a>
-</nav>
-
-<section id="es" lang="es">
+<section class="idioma" id="es" lang="es">
   <h1>Modo Avión y Viajes: política de privacidad</h1>
   <p class="fecha">Última actualización: 26 de diciembre de 2026</p>
   <a class="clasif" href="https://jmagesp.github.io/clasificacion/#l=es"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffc43d" d="M18 6h28v6h10v6c0 8.5-6 15-14 16.4-1.5 3.6-4.2 6.2-7.5 7.2V48h7a3 3 0 0 1 3 3v5H19v-5a3 3 0 0 1 3-3h7v-6.4c-3.3-1-6-3.6-7.5-7.2C13.5 33 8 26.5 8 18v-6h10Zm28 12v9.5c3.5-1.6 5.6-5 5.9-9.5Zm-28 0h-5.9c.3 4.5 2.4 7.9 5.9 9.5Z"/></svg><span class="texto"><b>La clasificación mundial</b></span><span class="flecha" aria-hidden="true">→</span></a>
@@ -73,9 +143,10 @@
   <p>Si esta política cambia, la nueva se publicará en esta misma página con su fecha.</p>
   <h2>Contacto</h2>
   <p><a href="mailto:comodin70@gmail.com">comodin70@gmail.com</a></p>
+  <p class="fin"><a class="boton" href="../../#modo-avion"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Volver a Modo Avión y Viajes</a></p>
 </section>
 
-<section id="en" lang="en">
+<section class="idioma" id="en" lang="en">
   <h1>Airplane Mode &amp; Travel: privacy policy</h1>
   <p class="fecha">Last updated: 26 December 2026</p>
   <a class="clasif" href="https://jmagesp.github.io/clasificacion/#l=en"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffc43d" d="M18 6h28v6h10v6c0 8.5-6 15-14 16.4-1.5 3.6-4.2 6.2-7.5 7.2V48h7a3 3 0 0 1 3 3v5H19v-5a3 3 0 0 1 3-3h7v-6.4c-3.3-1-6-3.6-7.5-7.2C13.5 33 8 26.5 8 18v-6h10Zm28 12v9.5c3.5-1.6 5.6-5 5.9-9.5Zm-28 0h-5.9c.3 4.5 2.4 7.9 5.9 9.5Z"/></svg><span class="texto"><b>The world leaderboard</b></span><span class="flecha" aria-hidden="true">→</span></a>
@@ -102,9 +173,10 @@
   <p>If this policy changes, the new one will be published on this same page with its date.</p>
   <h2>Contact</h2>
   <p><a href="mailto:comodin70@gmail.com">comodin70@gmail.com</a></p>
+  <p class="fin"><a class="boton" href="../../en/#modo-avion"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to Airplane Mode &amp; Travel</a></p>
 </section>
 
-<section id="zh" lang="zh-CN">
+<section class="idioma" id="zh" lang="zh-CN">
   <h1>飞行模式与旅行：隐私政策</h1>
   <p class="fecha">最后更新：2026年12月26日</p>
   <a class="clasif" href="https://jmagesp.github.io/clasificacion/#l=zh"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffc43d" d="M18 6h28v6h10v6c0 8.5-6 15-14 16.4-1.5 3.6-4.2 6.2-7.5 7.2V48h7a3 3 0 0 1 3 3v5H19v-5a3 3 0 0 1 3-3h7v-6.4c-3.3-1-6-3.6-7.5-7.2C13.5 33 8 26.5 8 18v-6h10Zm28 12v9.5c3.5-1.6 5.6-5 5.9-9.5Zm-28 0h-5.9c.3 4.5 2.4 7.9 5.9 9.5Z"/></svg><span class="texto"><b>全球排行榜</b></span><span class="flecha" aria-hidden="true">→</span></a>
@@ -131,9 +203,10 @@
   <p>如果本政策有变更，新版本将连同日期发布在本页面上。</p>
   <h2>联系方式</h2>
   <p><a href="mailto:comodin70@gmail.com">comodin70@gmail.com</a></p>
+  <p class="fin"><a class="boton" href="../../en/#modo-avion"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>返回飞行模式与旅行</a></p>
 </section>
 
-<section id="hi" lang="hi">
+<section class="idioma" id="hi" lang="hi">
   <h1>हवाई जहाज़ मोड और यात्रा: गोपनीयता नीति</h1>
   <p class="fecha">अंतिम अपडेट: 26 दिसंबर 2026</p>
   <a class="clasif" href="https://jmagesp.github.io/clasificacion/#l=hi"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffc43d" d="M18 6h28v6h10v6c0 8.5-6 15-14 16.4-1.5 3.6-4.2 6.2-7.5 7.2V48h7a3 3 0 0 1 3 3v5H19v-5a3 3 0 0 1 3-3h7v-6.4c-3.3-1-6-3.6-7.5-7.2C13.5 33 8 26.5 8 18v-6h10Zm28 12v9.5c3.5-1.6 5.6-5 5.9-9.5Zm-28 0h-5.9c.3 4.5 2.4 7.9 5.9 9.5Z"/></svg><span class="texto"><b>विश्व लीडरबोर्ड</b></span><span class="flecha" aria-hidden="true">→</span></a>
@@ -160,9 +233,10 @@
   <p>अगर यह नीति बदलती है, तो नई नीति उसकी तारीख़ के साथ इसी पेज पर प्रकाशित की जाएगी।</p>
   <h2>संपर्क</h2>
   <p><a href="mailto:comodin70@gmail.com">comodin70@gmail.com</a></p>
+  <p class="fin"><a class="boton" href="../../en/#modo-avion"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>हवाई जहाज़ मोड और यात्रा पर वापस जाएँ</a></p>
 </section>
 
-<section id="ar" lang="ar" dir="rtl">
+<section class="idioma" id="ar" lang="ar" dir="rtl">
   <h1>وضع الطيران والسفر: سياسة الخصوصية</h1>
   <p class="fecha">آخر تحديث: 26 ديسمبر 2026</p>
   <a class="clasif" href="https://jmagesp.github.io/clasificacion/#l=ar"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffc43d" d="M18 6h28v6h10v6c0 8.5-6 15-14 16.4-1.5 3.6-4.2 6.2-7.5 7.2V48h7a3 3 0 0 1 3 3v5H19v-5a3 3 0 0 1 3-3h7v-6.4c-3.3-1-6-3.6-7.5-7.2C13.5 33 8 26.5 8 18v-6h10Zm28 12v9.5c3.5-1.6 5.6-5 5.9-9.5Zm-28 0h-5.9c.3 4.5 2.4 7.9 5.9 9.5Z"/></svg><span class="texto"><b>الترتيب العالمي</b></span><span class="flecha" aria-hidden="true">←</span></a>
@@ -189,9 +263,10 @@
   <p>إذا تغيّرت هذه السياسة، فستُنشر السياسة الجديدة في هذه الصفحة نفسها مع تاريخها.</p>
   <h2>التواصل</h2>
   <p><a href="mailto:comodin70@gmail.com">comodin70@gmail.com</a></p>
+  <p class="fin"><a class="boton" href="../../en/#modo-avion"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>العودة إلى وضع الطيران والسفر</a></p>
 </section>
 
-<section id="fr" lang="fr">
+<section class="idioma" id="fr" lang="fr">
   <h1>Mode Avion et Voyages : politique de confidentialité</h1>
   <p class="fecha">Dernière mise à jour : 26 décembre 2026</p>
   <a class="clasif" href="https://jmagesp.github.io/clasificacion/#l=fr"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffc43d" d="M18 6h28v6h10v6c0 8.5-6 15-14 16.4-1.5 3.6-4.2 6.2-7.5 7.2V48h7a3 3 0 0 1 3 3v5H19v-5a3 3 0 0 1 3-3h7v-6.4c-3.3-1-6-3.6-7.5-7.2C13.5 33 8 26.5 8 18v-6h10Zm28 12v9.5c3.5-1.6 5.6-5 5.9-9.5Zm-28 0h-5.9c.3 4.5 2.4 7.9 5.9 9.5Z"/></svg><span class="texto"><b>Le classement mondial</b></span><span class="flecha" aria-hidden="true">→</span></a>
@@ -218,9 +293,10 @@
   <p>Si cette politique change, la nouvelle sera publiée sur cette même page avec sa date.</p>
   <h2>Contact</h2>
   <p><a href="mailto:comodin70@gmail.com">comodin70@gmail.com</a></p>
+  <p class="fin"><a class="boton" href="../../en/#modo-avion"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Retour à Mode Avion et Voyages</a></p>
 </section>
 
-<section id="bn" lang="bn">
+<section class="idioma" id="bn" lang="bn">
   <h1>বিমান মোড ও ভ্রমণ: গোপনীয়তা নীতি</h1>
   <p class="fecha">সর্বশেষ হালনাগাদ: ২৬ ডিসেম্বর ২০২৬</p>
   <a class="clasif" href="https://jmagesp.github.io/clasificacion/#l=bn"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffc43d" d="M18 6h28v6h10v6c0 8.5-6 15-14 16.4-1.5 3.6-4.2 6.2-7.5 7.2V48h7a3 3 0 0 1 3 3v5H19v-5a3 3 0 0 1 3-3h7v-6.4c-3.3-1-6-3.6-7.5-7.2C13.5 33 8 26.5 8 18v-6h10Zm28 12v9.5c3.5-1.6 5.6-5 5.9-9.5Zm-28 0h-5.9c.3 4.5 2.4 7.9 5.9 9.5Z"/></svg><span class="texto"><b>বিশ্ব লিডারবোর্ড</b></span><span class="flecha" aria-hidden="true">→</span></a>
@@ -247,9 +323,10 @@
   <p>এই নীতি বদলালে, নতুন নীতি তারিখসহ এই পাতাতেই প্রকাশ করা হবে।</p>
   <h2>যোগাযোগ</h2>
   <p><a href="mailto:comodin70@gmail.com">comodin70@gmail.com</a></p>
+  <p class="fin"><a class="boton" href="../../en/#modo-avion"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>বিমান মোড ও ভ্রমণ-এ ফিরে যান</a></p>
 </section>
 
-<section id="pt" lang="pt-BR">
+<section class="idioma" id="pt" lang="pt-BR">
   <h1>Modo Avião e Viagens: política de privacidade</h1>
   <p class="fecha">Última atualização: 26 de dezembro de 2026</p>
   <a class="clasif" href="https://jmagesp.github.io/clasificacion/#l=pt"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffc43d" d="M18 6h28v6h10v6c0 8.5-6 15-14 16.4-1.5 3.6-4.2 6.2-7.5 7.2V48h7a3 3 0 0 1 3 3v5H19v-5a3 3 0 0 1 3-3h7v-6.4c-3.3-1-6-3.6-7.5-7.2C13.5 33 8 26.5 8 18v-6h10Zm28 12v9.5c3.5-1.6 5.6-5 5.9-9.5Zm-28 0h-5.9c.3 4.5 2.4 7.9 5.9 9.5Z"/></svg><span class="texto"><b>A classificação mundial</b></span><span class="flecha" aria-hidden="true">→</span></a>
@@ -276,9 +353,10 @@
   <p>Se esta política mudar, a nova será publicada nesta mesma página, com a data.</p>
   <h2>Contato</h2>
   <p><a href="mailto:comodin70@gmail.com">comodin70@gmail.com</a></p>
+  <p class="fin"><a class="boton" href="../../en/#modo-avion"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Voltar para Modo Avião e Viagens</a></p>
 </section>
 
-<section id="ru" lang="ru">
+<section class="idioma" id="ru" lang="ru">
   <h1>«Режим полёта и путешествия»: политика конфиденциальности</h1>
   <p class="fecha">Последнее обновление: 26 декабря 2026 года</p>
   <a class="clasif" href="https://jmagesp.github.io/clasificacion/#l=ru"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffc43d" d="M18 6h28v6h10v6c0 8.5-6 15-14 16.4-1.5 3.6-4.2 6.2-7.5 7.2V48h7a3 3 0 0 1 3 3v5H19v-5a3 3 0 0 1 3-3h7v-6.4c-3.3-1-6-3.6-7.5-7.2C13.5 33 8 26.5 8 18v-6h10Zm28 12v9.5c3.5-1.6 5.6-5 5.9-9.5Zm-28 0h-5.9c.3 4.5 2.4 7.9 5.9 9.5Z"/></svg><span class="texto"><b>Мировой рейтинг</b></span><span class="flecha" aria-hidden="true">→</span></a>
@@ -305,9 +383,10 @@
   <p>Если эта политика изменится, новая будет опубликована на этой же странице с указанием даты.</p>
   <h2>Контакты</h2>
   <p><a href="mailto:comodin70@gmail.com">comodin70@gmail.com</a></p>
+  <p class="fin"><a class="boton" href="../../en/#modo-avion"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Назад к игре «Режим полёта и путешествия»</a></p>
 </section>
 
-<section id="id" lang="id">
+<section class="idioma" id="id" lang="id">
   <h1>Mode Pesawat &amp; Perjalanan: kebijakan privasi</h1>
   <p class="fecha">Terakhir diperbarui: 26 Desember 2026</p>
   <a class="clasif" href="https://jmagesp.github.io/clasificacion/#l=id"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffc43d" d="M18 6h28v6h10v6c0 8.5-6 15-14 16.4-1.5 3.6-4.2 6.2-7.5 7.2V48h7a3 3 0 0 1 3 3v5H19v-5a3 3 0 0 1 3-3h7v-6.4c-3.3-1-6-3.6-7.5-7.2C13.5 33 8 26.5 8 18v-6h10Zm28 12v9.5c3.5-1.6 5.6-5 5.9-9.5Zm-28 0h-5.9c.3 4.5 2.4 7.9 5.9 9.5Z"/></svg><span class="texto"><b>Papan peringkat dunia</b></span><span class="flecha" aria-hidden="true">→</span></a>
@@ -334,7 +413,32 @@
   <p>Jika kebijakan ini berubah, kebijakan baru akan diterbitkan di halaman ini beserta tanggalnya.</p>
   <h2>Kontak</h2>
   <p><a href="mailto:comodin70@gmail.com">comodin70@gmail.com</a></p>
+  <p class="fin"><a class="boton" href="../../en/#modo-avion"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Kembali ke Mode Pesawat &amp; Perjalanan</a></p>
 </section>
 </main>
+<script>
+// Un idioma cada vez. La dirección manda (#es, #en, #borrar…); si no dice nada, el del navegador
+(function () {
+  var raiz = document.documentElement, partes = [].slice.call(document.querySelectorAll(".idioma")), lenguas = [].slice.call(document.querySelectorAll(".idiomas a"));
+  var volver = document.querySelector(".volver"), ids = partes.map(function (p) { return p.id; });
+  function delNavegador() {
+    var l = (navigator.languages || [navigator.language || "es"]);
+    for (var i = 0; i < l.length; i++) { var c = l[i].slice(0, 2).toLowerCase(); if (/^(ca|gl|eu)$/.test(c)) c = "es"; if (ids.indexOf(c) >= 0) return c; }
+    return "en";
+  }
+  function pon() {
+    var a = null; try { a = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { /* un ancla rara: se ignora */ }
+    var parte = a && a.closest(".idioma"), l = parte ? parte.id : (document.querySelector(".idioma.visible") || {}).id || delNavegador();
+    partes.forEach(function (p) { p.classList.toggle("visible", p.id === l); });
+    lenguas.forEach(function (b) { if (b.hash === "#" + l) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+    volver.querySelectorAll("[data-l]").forEach(function (x) { x.hidden = x.dataset.l !== l; });
+    var s = document.getElementById(l); volver.href = s.querySelector(".fin a").href;
+    raiz.lang = s.lang; document.title = s.querySelector("h1").textContent.trim();
+    if (parte) { if (a === parte) scrollTo({ top: 0, behavior: "instant" }); else a.scrollIntoView({ behavior: "instant" }); }
+  }
+  addEventListener("hashchange", pon);
+  pon();
+})();
+</script>
 </body>
 </html>
